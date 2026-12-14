@@ -1,1 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GUJJU FF ADMIN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0713;--card:#1a1130;--card2:#241846;--line:#3a2a66;--pur:#6d28d9;--or:#ff7a1a;--tx:#f4effc;--mu:#a99bc8;--ok:#3ddc97;--bad:#ff9aa8;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.5;padding-bottom:env(safe-area-inset-bottom,0px)}
+h2,h3{font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.5px;margin:0 0 .5rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0b0713ee;border-bottom:1px solid var(--line)}
+.logo{font-family:Impact,"Arial Black",sans-serif;letter-spacing:1px}.logo b{color:var(--or)}
+main{max-width:720px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.btn{background:var(--or);color:#1a0b00;font-weight:800;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;font-size:.95rem;text-transform:uppercase}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--pur)}.btn.red{background:#4a1220;color:var(--bad)}
+.btn:disabled{opacity:.6}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+label{display:block;margin:10px 0 4px;font-weight:600;font-size:.9rem}
+input{width:100%;background:#0f0a1d;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:1rem}
+input:focus{outline:2px solid var(--or)}
+.msg{margin-top:10px;padding:10px;border-radius:10px;display:none;font-size:.9rem}.msg.show{display:block;background:#12402f;color:var(--ok)}.msg.err{background:#4a1220;color:var(--bad)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card2);border-radius:12px;padding:14px;text-align:center;font-size:.85rem}.stat b{display:block;font-size:1.6rem;color:var(--or);font-family:Impact,sans-serif}
+.tag{font-size:.7rem;font-weight:800;border-radius:6px;padding:2px 8px;background:#12402f;color:var(--ok)}.tag.s{background:#4a1220;color:var(--bad)}
+.p{cursor:pointer}.p .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:.85rem;gap:8px;margin-top:4px;word-break:break-all}.meta b{color:var(--tx);text-align:right}
+.detail{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.p.open .detail{display:block}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><span class="logo">GUJJU <b>FF</b> ADMIN</span><button class="btn alt hide" id="out" type="button">Logout</button></header>
+<main>
 
+<div id="vLogin" class="hide">
+  <div class="card"><h2>Admin Login</h2>
+    <form id="lf" novalidate>
+      <label for="le">Email</label><input id="le" type="email" autocomplete="email">
+      <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+      <div class="row"><button class="btn" type="submit">Login</button></div>
+      <div class="msg" id="lm" role="status"></div>
+    </form>
+  </div>
+</div>
+
+<div id="vDeny" class="hide"><div class="card"><h2>No access</h2><p style="color:var(--mu)">This account is not an administrator.</p></div></div>
+
+<div id="vDash" class="hide">
+  <div class="tabs"><button class="btn" id="tO" type="button">Overview</button><button class="btn alt" id="tP" type="button">Players</button></div>
+
+  <div id="sO">
+    <div class="grid" id="stats"></div>
+    <div class="row"><button class="btn alt" id="rf" type="button">Refresh</button></div>
+  </div>
+
+  <div id="sP" class="hide">
+    <div class="card">
+      <label for="q">Search by Player ID, name, UID or mobile</label><input id="q" autocomplete="off">
+      <div class="row"><button class="btn" id="go" type="button">Search</button><button class="btn alt" id="all" type="button">Show latest</button></div>
+    </div>
+    <div class="msg" id="pm" role="status"></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+var SB_URL="https://kxcfcdbekjkixrdqemey.supabase.co",SB_KEY="sb_publishable_LADYHWy2NW-_aA1FmXNOQA_rZ0OjI6C";
+var $=function(i){return document.getElementById(i)};
+var sb=null;
+function msg(id,t,err){var m=$(id);m.textContent=t;m.className="msg show"+(err?" err":"")}
+function view(v){["vLogin","vDeny","vDash"].forEach(function(x){$(x).classList.toggle("hide",x!==v)});$("out").classList.toggle("hide",v==="vLogin")}
+function tab(t){$("sO").classList.toggle("hide",t!=="O");$("sP").classList.toggle("hide",t!=="P");$("tO").classList.toggle("alt",t!=="O");$("tP").classList.toggle("alt",t!=="P")}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+
+function checkAdmin(u){
+  sb.from("administrators").select("user_id").eq("user_id",u.id).maybeSingle().then(function(r){
+    if(r.data){view("vDash");tab("O");loadStats();loadPlayers("")}else view("vDeny");
+  });
+}
+
+function loadStats(){
+  var box=$("stats");box.textContent="Loading...";
+  var c=function(q){return q.then(function(r){return r.error?"?":r.count})};
+  var h={count:"exact",head:true};
+  Promise.all([
+    c(sb.from("player_profiles").select("id",h)),
+    c(sb.from("tournaments").select("id",h).in("status",["upcoming","live"])),
+    c(sb.from("tournaments").select("id",h).eq("status","completed")),
+    c(sb.from("registrations").select("id",h)),
+    c(sb.from("payments").select("id",h).eq("status","pending")),
+    sb.from("rewards").select("amount").eq("status","paid")
+  ]).then(function(a){
+    var paid=a[5].error?"?":"₹"+a[5].data.reduce(function(s,x){return s+Number(x.amount)},0);
+    var items=[["Total players",a[0]],["Active tournaments",a[1]],["Completed tournaments",a[2]],["Total registrations",a[3]],["Pending payments",a[4]],["Rewards distributed",paid]];
+    box.textContent="";
+    items.forEach(function(i){var d=el("div","stat");d.appendChild(el("b",null,String(i[1])));d.appendChild(document.createTextNode(i[0]));box.appendChild(d)});
+  });
+}
+
+function row(label,val){var d=el("div","meta");d.appendChild(el("span",null,label));d.appendChild(el("b",null,val||"-"));return d}
+
+function card(p){
+  var c=el("div","card p"),top=el("div","top");
+  var l=el("div");l.appendChild(el("b",null,p.player_id+" · "+(p.full_name||"(no name)")));
+  top.appendChild(l);top.appendChild(el("span","tag"+(p.status==="suspended"?" s":""),p.status));
+  c.appendChild(top);
+  var d=el("div","detail");
+  d.appendChild(row("Mobile",p.mobile));d.appendChild(row("Email",p.email));d.appendChild(row("Free Fire UID",p.ff_uid));d.appendChild(row("Registered",new Date(p.created_at).toLocaleDateString()));
+  var b=el("div","row");
+  var tg=el("button","btn "+(p.status==="active"?"red":""),p.status==="active"?"Suspend":"Activate");tg.type="button";
+  tg.onclick=function(ev){ev.stopPropagation();
+    var ns=p.status==="active"?"suspended":"active";
+    if(ns==="suspended"&&!confirm("Suspend "+p.player_id+"?"))return;
+    tg.disabled=true;
+    sb.from("player_profiles").update({status:ns}).eq("id",p.id).select().single().then(function(r){
+      if(r.error)return msg("pm",r.error.message,1),tg.disabled=false;
+      msg("pm",p.player_id+" is now "+ns+".");c.replaceWith(card(r.data));
+    });};
+  b.appendChild(tg);d.appendChild(b);
+  var f=el("form");f.noValidate=true;f.onclick=function(e){e.stopPropagation()};
+  var fields=[["Name","full_name"],["Mobile","mobile"],["UID","ff_uid"]],inp={};
+  fields.forEach(function(x){f.appendChild(el("label",null,x[0]));var i=el("input");i.value=p[x[1]];inp[x[1]]=i;f.appendChild(i)});
+  var sv=el("button","btn alt","Save changes");sv.type="submit";var r2=el("div","row");r2.appendChild(sv);f.appendChild(r2);
+  f.onsubmit=function(ev){ev.preventDefault();
+    var n=inp.full_name.value.trim(),m=inp.mobile.value.trim(),u=inp.ff_uid.value.trim();
+    if(n.length<2)return msg("pm","Enter a name.",1);
+    if(!/^[6-9]\d{9}$/.test(m))return msg("pm","Mobile must be 10 digits.",1);
+    if(!/^\d{6,15}$/.test(u))return msg("pm","UID must be 6 to 15 digits.",1);
+    sv.disabled=true;
+    sb.from("player_profiles").update({full_name:n,mobile:m,ff_uid:u}).eq("id",p.id).select().single().then(function(r){
+      if(r.error)return msg("pm",/duplicate|unique/i.test(r.error.message)?"That mobile or UID is already used.":r.error.message,1),sv.disabled=false;
+      msg("pm","Saved.");var nc=card(r.data);nc.classList.add("open");c.replaceWith(nc);
+    });};
+  d.appendChild(f);c.appendChild(d);
+  c.onclick=function(){c.classList.toggle("open")};
+  return c;
+}
+
+function loadPlayers(term){
+  var list=$("list");list.textContent="Loading...";$("pm").className="msg";
+  var q=sb.from("player_profiles").select("*").order("created_at",{ascending:false}).limit(50);
+  term=term.replace(/[,()%*\\_"'.]/g,"").trim();
+  if(term){var k="%"+term+"%";q=q.or("player_id.ilike."+k+",full_name.ilike."+k+",mobile.ilike."+k+",ff_uid.ilike."+k)}
+  q.then(function(r){
+    list.textContent="";
+    if(r.error)return msg("pm",r.error.message,1);
+    if(!r.data.length)return list.appendChild(el("p",null,"No players found."));
+    r.data.forEach(function(p){list.appendChild(card(p))});
+  });
+}
+
+$("lf").onsubmit=function(ev){
+  ev.preventDefault();var f=ev.target,b=f.querySelector("button"),e=$("le").value.trim().toLowerCase(),p=$("lp").value;
+  if(!e||!p)return msg("lm","Fill in both fields.",1);
+  b.disabled=true;msg("lm","Logging in...");
+  sb.auth.signInWithPassword({email:e,password:p}).then(function(r){
+    b.disabled=false;
+    if(r.error)return msg("lm","Wrong email or password.",1);
+    f.reset();$("lm").className="msg";checkAdmin(r.data.user);
+  });
+};
+$("out").onclick=function(){sb.auth.signOut().then(function(){view("vLogin")})};
+$("tO").onclick=function(){tab("O")};$("tP").onclick=function(){tab("P")};
+$("rf").onclick=loadStats;
+$("go").onclick=function(){loadPlayers($("q").value)};
+$("all").onclick=function(){$("q").value="";loadPlayers("")};
+$("q").onkeydown=function(e){if(e.key==="Enter")loadPlayers($("q").value)};
+
+sb=window.supabase.createClient(SB_URL,SB_KEY);
+sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(s)checkAdmin(s.user);else view("vLogin")});
+</script>
+</body>
+  </html>
