@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GUJJU FF TOURNAMENT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b0713;--card:#1a1130;--card2:#241846;--line:#3a2a66;--pur:#6d28d9;--or:#ff7a1a;--tx:#f4effc;--mu:#a99bc8;--ok:#3ddc97;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Roboto,system-ui,sans-serif;line-height:1.5;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:Impact,"Arial Narrow Bold","Arial Black",sans-serif;letter-spacing:.5px;margin:0 0 .5rem;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#0b0713ee;border-bottom:1px solid var(--line)}
+.logo{font-family:Impact,"Arial Black",sans-serif;font-size:1.15rem;letter-spacing:1px}.logo b{color:var(--or)}
+.lang{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-weight:700;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:14px}
+.page{display:none}.page.on{display:block}
+.hero{border-radius:18px;padding:26px 18px;background:radial-gradient(circle at 80% 0,#6d28d9aa,transparent 60%),linear-gradient(160deg,#2a1260,#0b0713);border:1px solid var(--line)}
+.hero h1{font-size:2.2rem;line-height:1.05}.hero h1 span{color:var(--or)}
+.slogan{color:var(--or);font-weight:800;letter-spacing:1px;font-size:.85rem}
+.btn{display:inline-block;background:var(--or);color:#1a0b00;font-weight:800;border:0;border-radius:12px;padding:12px 18px;cursor:pointer;font-size:1rem;text-transform:uppercase}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--pur)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+section{margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;border-radius:6px;padding:2px 8px;background:var(--pur);margin-right:6px}
+.tag.o{background:var(--or);color:#1a0b00}.tag.g{background:#12402f;color:var(--ok)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card2);border-radius:12px;padding:14px;text-align:center}.stat b{display:block;font-size:1.6rem;color:var(--or);font-family:Impact,sans-serif}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:.85rem;margin:6px 0 10px;gap:8px;flex-wrap:wrap}
+.note{background:#3a1f00;border:1px solid var(--or);border-radius:10px;padding:10px;font-size:.85rem;color:#ffd7b0;margin-top:14px}
+label{display:block;margin:12px 0 4px;font-weight:600;font-size:.9rem}
+input,select,textarea{width:100%;background:#0f0a1d;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:1rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or)}
+.msg{margin-top:12px;padding:10px;border-radius:10px;display:none;font-size:.9rem}.msg.show{display:block;background:#12402f;color:var(--ok)}.msg.err{background:#4a1220;color:#ff9aa8}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px}th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:.9rem}th{color:var(--mu);font-size:.75rem;text-transform:uppercase}
+.pos{font-family:Impact,sans-serif;color:var(--or)}
+ol.rules li{margin-bottom:8px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:#12091fee;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs a{flex:1;text-align:center;padding:9px 2px;font-size:.72rem;color:var(--mu);font-weight:700}
+nav.tabs a i{display:block;font-style:normal;font-size:1.25rem}
+nav.tabs a.on{color:var(--or)}
+footer{margin-top:28px;color:var(--mu);font-size:.8rem;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">GUJJU <b>FF</b> TOURNAMENT</a>
+  <button class="lang" id="lang" type="button">हिन्दी</button>
+</header>
+<main>
+
+<div class="page" id="p-home">
+  <div class="hero">
+    <div class="slogan" data-hi="खेलो. जीतो. अपनी शान पाओ.">COMPETE. CONQUER. CLAIM YOUR GLORY.</div>
+    <h1 data-hi="आपकी अगली जीत <span>यहीं से शुरू</span> होती है।">YOUR NEXT VICTORY <span>STARTS HERE.</span></h1>
+    <p style="color:var(--mu)" data-hi="गुजराती खिलाड़ियों के लिए बना Free Fire टूर्नामेंट प्लेटफ़ॉर्म। हर कोई भाग ले सकता है।">Free Fire tournaments built with Gujarati players in mind. Open to everyone.</p>
+    <div class="row"><a class="btn" href="#register" data-hi="रजिस्टर करें">Register Now</a><a class="btn alt" href="#tournaments" data-hi="टूर्नामेंट देखें">View Tournaments</a></div>
+  </div>
+
+  <section><h2 data-hi="घोषणाएँ">Announcements</h2>
+    <div class="card"><span class="tag o">LIVE</span><b data-hi="रजिस्ट्रेशन खुले हैं">Registrations are open</b><div style="color:var(--mu);font-size:.9rem" data-hi="नमूना घोषणा। असली घोषणाएँ Admin Portal से आएँगी।">Sample notice. Real announcements will come from the Admin Portal.</div></div>
+  </section>
+
+  <section><h2 data-hi="आने वाले टूर्नामेंट">Upcoming Tournaments</h2>
+    <div class="cards-t"></div>
+    <a class="btn alt" href="#tournaments" data-hi="सभी देखें">See all</a>
+  </section>
+
+  <section><h2 data-hi="ताज़ा विजेता">Latest Winners</h2>
+    <div class="card"><span class="tag g">SAMPLE</span><b>— — —</b><div style="color:var(--mu);font-size:.9rem" data-hi="सिर्फ़ Admin द्वारा सत्यापित विजेता यहाँ दिखेंगे।">Only admin-verified winners will appear here.</div></div>
+  </section>
+
+  <section><h2 data-hi="आँकड़े">Statistics</h2>
+    <div class="grid">
+      <div class="stat"><b>0</b><span data-hi="खिलाड़ी">Players</span></div>
+      <div class="stat"><b>0</b><span data-hi="टूर्नामेंट">Tournaments</span></div>
+      <div class="stat"><b>0</b><span data-hi="विजेता">Winners</span></div>
+      <div class="stat"><b>₹0</b><span data-hi="इनाम बँटा">Rewards paid</span></div>
+    </div>
+    <div class="note" data-hi="ये आँकड़े अभी 0 हैं क्योंकि डेटाबेस Phase 2 में जुड़ेगा।">These show 0 because the database connects in Phase 2.</div>
+  </section>
+</div>
+
+<div class="page" id="p-tournaments">
+  <h2 data-hi="आने वाले टूर्नामेंट">Upcoming Tournaments</h2>
+  <div class="cards-t"></div>
+  <div class="note" data-hi="नमूना डेटा। असली टूर्नामेंट Admin बनाएगा (Phase 4)।">Sample data. Real tournaments will be created by the admin (Phase 4).</div>
+</div>
+
+<div class="page" id="p-details">
+  <h2>Sample: Gujju 1v1 Cup</h2>
+  <div class="card">
+    <div class="meta"><span>🎮 1v1</span><span>💰 Entry ₹__</span><span>🏆 Prize ₹__</span></div>
+    <div class="meta"><span data-hi="अंतिम तारीख: तय होगी">Deadline: TBD</span><span data-hi="खिलाड़ी: 0 / __">Players: 0 / __</span></div>
+    <p style="color:var(--mu)" data-hi="पाँच वेव में खेल आगे बढ़ता है। हर वेव के विजेता अगली वेव में जाते हैं। सटीक एंट्री और इनाम Admin तय करेगा।">Five waves of play. Winners of each wave advance. Exact entry and reward structure is set by the admin.</p>
+    <a class="btn" href="#register" data-hi="रजिस्टर करें">Register</a>
+  </div>
+  <h3 data-hi="कैसे काम करता है">How it works</h3>
+  <ol class="rules"><li data-hi="खाता बनाएँ या लॉगिन करें">Create an account or log in</li><li data-hi="टूर्नामेंट चुनकर रजिस्टर करें">Pick a tournament and register</li><li data-hi="फ़ीस हो तो पेमेंट जानकारी भेजें">Submit payment details if there is a fee</li><li data-hi="Admin पेमेंट सत्यापित करेगा, तब रजिस्ट्रेशन पक्का होगा">Admin verifies payment, then you are confirmed</li><li data-hi="डैशबोर्ड में प्रगति और इनाम देखें">Track progress and rewards in your dashboard</li></ol>
+</div>
+
+<div class="page" id="p-register">
+  <h2 data-hi="रजिस्टर करें">Create Player Account</h2>
+  <div class="card">
+    <form id="regForm" novalidate>
+      <label for="n" data-hi="पूरा नाम">Full name</label><input id="n" autocomplete="name" required minlength="2">
+      <label for="m" data-hi="मोबाइल नंबर">Mobile number</label><input id="m" inputmode="numeric" maxlength="10" autocomplete="tel" required>
+      <label for="e" data-hi="ईमेल">Email</label><input id="e" type="email" autocomplete="email" required>
+      <label for="u">Free Fire UID</label><input id="u" inputmode="numeric" required>
+      <label for="pw" data-hi="पासवर्ड">Password</label><input id="pw" type="password" minlength="8" autocomplete="new-password" required>
+      <div class="row"><button class="btn" type="submit" data-hi="रजिस्टर करें">Register</button></div>
+      <div class="msg" id="regMsg" role="status"></div>
+    </form>
+  </div>
+  <div class="note" data-hi="Phase 1: फ़ॉर्म की जाँच (validation) काम करती है, पर खाता अभी सेव नहीं होता। सेव करना Phase 2 में जुड़ेगा।">Phase 1: form validation works, but accounts are not saved yet. Saving arrives in Phase 2.</div>
+</div>
+
+<div class="page" id="p-leaderboard">
+  <h2 data-hi="लीडरबोर्ड">Leaderboard</h2>
+  <div class="card scroll"><table>
+    <thead><tr><th>#</th><th data-hi="नाम">Player</th><th>ID</th><th data-hi="टूर्नामेंट">Tournament</th><th data-hi="जीत">Wins</th><th data-hi="इनाम">Reward</th></tr></thead>
+    <tbody><tr><td class="pos">—</td><td colspan="5" style="color:var(--mu)" data-hi="अभी कोई सत्यापित परिणाम नहीं।">No verified results yet.</td></tr></tbody>
+  </table></div>
+  <div class="note" data-hi="सिर्फ़ Admin द्वारा सत्यापित परिणाम दिखाए जाएँगे।">Only admin-verified results will be shown.</div>
+</div>
+
+<div class="page" id="p-rules">
+  <h2 data-hi="नियम">Rules &amp; Regulations</h2>
+  <div class="card"><ol class="rules">
+    <li data-hi="हर खिलाड़ी के पास एक ही सही Free Fire UID होना चाहिए।">Each player must use one valid Free Fire UID.</li>
+    <li data-hi="हैक, चीट या ग़लत टूल का उपयोग करने पर तुरंत बैन।">Hacks, cheats or unfair tools lead to an immediate ban.</li>
+    <li data-hi="पेमेंट तभी मान्य है जब Admin उसे सत्यापित करे।">A payment counts only after the admin verifies it.</li>
+    <li data-hi="समय पर लॉबी में आएँ। देर होने पर बाहर किया जा सकता है।">Join the lobby on time. Late players can be disqualified.</li>
+    <li data-hi="Admin का निर्णय अंतिम होगा।">The admin’s decision is final.</li>
+    <li data-hi="सम्मान से खेलें। गाली-गलौज की अनुमति नहीं।">Play respectfully. Abuse is not allowed.</li>
+  </ol></div>
+  <div class="note" data-hi="ये शुरुआती नियम हैं। अपने हिसाब से बदलें।">These are starter rules. Edit them to match your tournaments.</div>
+</div>
+
+<div class="page" id="p-contact">
+  <h2 data-hi="संपर्क करें">Contact Us</h2>
+  <div class="card">
+    <p><b>WhatsApp:</b> <span style="color:var(--or)">+91 XXXXX XXXXX</span></p>
+    <p><b>Instagram:</b> <span style="color:var(--or)">@your_handle</span></p>
+    <p><b>YouTube:</b> <span style="color:var(--or)">@your_channel</span></p>
+    <p><b>Email:</b> <span style="color:var(--or)">you@example.com</span></p>
+  </div>
+  <div class="note" data-hi="ये जगहें खाली हैं। अपने असली लिंक भेजें, मैं जोड़ दूँगा।">These are placeholders. Send me your real links and I will add them.</div>
+</div>
+
+<div class="page" id="p-login">
+  <h2>Login</h2>
+  <div class="card">
+    <form id="logForm" novalidate>
+      <label for="lm" data-hi="मोबाइल या ईमेल">Mobile or email</label><input id="lm" required>
+      <label for="lp" data-hi="पासवर्ड">Password</label><input id="lp" type="password" required autocomplete="current-password">
+      <div class="row"><button class="btn" type="submit">Player Login</button></div>
+      <div class="msg" id="logMsg" role="status"></div>
+    </form>
+    <p style="color:var(--mu);font-size:.85rem" data-hi="Admin लॉगिन अलग होगा और सिर्फ़ अधिकृत लोगों के लिए होगा (Phase 3)।">Admin login will be separate and for authorised staff only (Phase 3).</p>
+  </div>
+  <div class="note" data-hi="असली लॉगिन Phase 2 में जुड़ेगा। अभी यह सिर्फ़ डिज़ाइन है।">Real login connects in Phase 2. For now this is design only.</div>
+</div>
+
+<footer>© GUJJU FF TOURNAMENT · COMPETE. CONQUER. CLAIM YOUR GLORY.</footer>
+</main>
+
+<nav class="tabs" id="tabs">
+  <a href="#home"><i>🏠</i><span data-hi="होम">Home</span></a>
+  <a href="#tournaments"><i>🎮</i><span data-hi="टूर्नामेंट">Events</span></a>
+  <a href="#leaderboard"><i>🏆</i><span data-hi="रैंक">Ranks</span></a>
+  <a href="#rules"><i>📜</i><span data-hi="नियम">Rules</span></a>
+  <a href="#contact"><i>💬</i><span data-hi="संपर्क">Contact</span></a>
+  <a href="#login"><i>🔐</i><span>Login</span></a>
+</nav>
+
+<script>
+var T=[
+ {n:"Gujju 1v1 Cup",m:"1v1",f:"₹__",p:"₹__",d:{en:"Date: TBD",hi:"तारीख: तय होगी"}},
+ {n:"Squad Showdown",m:"Squad vs Squad",f:"Free",p:"₹__",d:{en:"Date: TBD",hi:"तारीख: तय होगी"}},
+ {n:"BR Mega Match",m:"Battle Royale",f:"₹__",p:"₹__",d:{en:"Date: TBD",hi:"तारीख: तय होगी"}}
+];
+var lang="en";
+try{lang=localStorage.getItem("gujju-lang")||"en"}catch(e){}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+document.querySelectorAll(".cards-t").forEach(function(box){
+ box.innerHTML=T.map(function(t){return '<div class="card"><span class="tag">'+esc(t.m)+'</span><span class="tag g">SAMPLE</span><h3 style="margin-top:8px">'+esc(t.n)+'</h3><div class="meta"><span>Entry '+esc(t.f)+'</span><span>Prize '+esc(t.p)+'</span><span data-hi="'+esc(t.d.hi)+'">'+esc(t.d.en)+'</span></div><a class="btn" href="#details" data-hi="विवरण">Details</a></div>'}).join("");
+});
+document.querySelectorAll("[data-hi]").forEach(function(el){el.setAttribute("data-en",el.innerHTML)});
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-hi]").forEach(function(el){el.innerHTML=el.getAttribute(lang==="hi"?"data-hi":"data-en")});
+ document.getElementById("lang").textContent=lang==="hi"?"English":"हिन्दी";
+}
+document.getElementById("lang").onclick=function(){lang=lang==="hi"?"en":"hi";try{localStorage.setItem("gujju-lang",lang)}catch(e){}applyLang()};
+var names=["home","tournaments","details","register","leaderboard","rules","contact","login"];
+function route(){
+ var h=location.hash.replace("#","");if(names.indexOf(h)<0)h="home";
+ document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
+ document.querySelectorAll("#tabs a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+function show(id,text,err){var m=document.getElementById(id);m.textContent=text;m.className="msg show"+(err?" err":"")}
+document.getElementById("regForm").onsubmit=function(ev){
+ ev.preventDefault();
+ var n=document.getElementById("n").value.trim(),m=document.getElementById("m").value.trim(),e=document.getElementById("e").value.trim(),u=document.getElementById("u").value.trim(),p=document.getElementById("pw").value;
+ if(n.length<2)return show("regMsg","Enter your full name.",1);
+ if(!/^[6-9]\d{9}$/.test(m))return show("regMsg","Enter a valid 10-digit mobile number.",1);
+ if(!/^\S+@\S+\.\S+$/.test(e))return show("regMsg","Enter a valid email.",1);
+ if(!/^\d{6,15}$/.test(u))return show("regMsg","Free Fire UID should be 6 to 15 digits.",1);
+ if(p.length<8)return show("regMsg","Password must be at least 8 characters.",1);
+ show("regMsg","Details look valid. Saving to the database comes in Phase 2.");
+};
+document.getElementById("logForm").onsubmit=function(ev){
+ ev.preventDefault();
+ if(!document.getElementById("lm").value.trim()||!document.getElementById("lp").value)return show("logMsg","Fill in both fields.",1);
+ show("logMsg","Login is not connected yet. It arrives in Phase 2.",1);
+};
+applyLang();route();
+</script>
+</body>
+</html>
