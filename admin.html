@@ -177,5 +177,6 @@ sb=window.supabase.createClient(SB_URL,SB_KEY);
 sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(s)checkAdmin(s.user);else view("vLogin")});
 </script>
 <script src="admin-t.js"></script>
+<script src="admin-p.js"></script>
 </body>
   </html>
