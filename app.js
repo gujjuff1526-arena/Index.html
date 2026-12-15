@@ -153,7 +153,7 @@
   s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
   s.onerror = function () { msg("logMsg", "Could not connect. Check your internet and reload.", 1); };
   s.onload = function () {
-    sb = window.supabase.createClient(SB_URL, SB_KEY);
+    sb = window.GUJJU_SB = window.supabase.createClient(SB_URL, SB_KEY);
     sb.auth.onAuthStateChange(function (event, session) {
       if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "SIGNED_OUT") {
         var u = session ? session.user : null;
