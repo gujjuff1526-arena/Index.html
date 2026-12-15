@@ -2,7 +2,7 @@
 (function () {
   // ===== EDIT THESE TWO LINES: your UPI ID and the name on that account =====
   var UPI_ID = "9104217930.wallet@phonepe";
-  var UPI_NAME = "gujju ff";
+  var UPI_NAME = "Panchal Kathan";
   // ==========================================================================
 
   var MODES = { "1v1": "1v1", squad: "Squad vs Squad", br: "Battle Royale" };
