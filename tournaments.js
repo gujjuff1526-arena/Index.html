@@ -1,7 +1,7 @@
 /* GUJJU FF TOURNAMENT - Phase 4b: live tournaments, registration, payment submission */
 (function () {
   // ===== EDIT THESE TWO LINES: your UPI ID and the name on that account =====
-  var UPI_ID = "9104217930.wallet@phonepe";
+  var UPI_ID = "9104217930@ybl";
   var UPI_NAME = "Panchal Kathan";
   // ==========================================================================
 
