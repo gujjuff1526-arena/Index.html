@@ -18,7 +18,7 @@
     sb.auth.getSession().then(function (s) {
       if (!s.data || !s.data.session) return;
       body.textContent = "Loading...";
-      sb.from("registrations").select("tournament_id,tournaments(name,status)").eq("status", "confirmed").then(function (rg) {
+      sb.from("registrations").select("tournament_id,tournaments(name,status,per_kill_reward)").eq("status", "confirmed").then(function (rg) {
         if (rg.error) { body.textContent = "Could not load your progress."; return; }
         if (!rg.data.length) { body.textContent = "Once you are confirmed in a tournament, your progress shows here."; return; }
         var ids = rg.data.map(function (x) { return x.tournament_id; });
@@ -43,6 +43,12 @@
             var out = res.some(function (r) { return r.result === "loss" || r.result === "eliminated"; });
             var status = out ? "Eliminated" : res.length ? (t.status === "completed" ? "Finished" : "Still in the tournament") : "Waiting for your first match";
             c.appendChild(line("Your status", status));
+            var rate = Number(t.per_kill_reward) || 0;
+            if (rate > 0) {
+              var kills = res.reduce(function (sum, r) { return sum + (Number(r.kills) || 0); }, 0);
+              c.appendChild(line("Kill earnings", "\u20B9" + kills * rate + " (" + kills + " kills x \u20B9" + rate + ")"));
+              var nt = el("p", null, "Kill earnings are paid by the organiser after the tournament."); nt.style.cssText = "color:var(--mu);font-size:.8rem;margin:4px 0"; c.appendChild(nt);
+            }
             res.sort(function (x, y) {
               var wx = x.matches.tournament_waves ? x.matches.tournament_waves.wave_number : 0, wy = y.matches.tournament_waves ? y.matches.tournament_waves.wave_number : 0;
               return wx - wy;
