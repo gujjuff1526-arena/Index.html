@@ -66,7 +66,7 @@
 
   function loadList() {
     Promise.all([
-      Promise.resolve(sb.from("tournaments").select("*").in("status", ["upcoming", "live"]).order("starts_at", { ascending: true, nullsFirst: false })),
+      Promise.resolve(sb.from("tournaments").select("*").eq("format", "standard").in("status", ["upcoming", "live"]).order("starts_at", { ascending: true, nullsFirst: false })),
       Promise.resolve(sb.rpc("tournament_taken"))
     ]).then(function (a) {
       if (a[0].error) { document.querySelectorAll(".cards-t").forEach(function (b) { b.textContent = "Could not load tournaments. Reload the page."; }); return; }
